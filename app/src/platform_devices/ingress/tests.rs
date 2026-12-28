@@ -198,6 +198,25 @@ fn capture_revocation_and_subsequent_retry() {
     assert_eq!(*TEST_LAST_CALL.lock().unwrap(), Some(true));
 }
 
+/// The activity re-applies its last request when the window regains focus, so a release after
+/// revocation must still reach it.
+#[test]
+fn release_after_revocation_reaches_driver() {
+    let _globals = lock_test_globals();
+    reset_test_driver();
+
+    request_platform_pointer_capture(true);
+    set_platform_pointer_captured(true);
+    set_platform_pointer_captured(false);
+
+    request_platform_pointer_capture(false);
+    assert_eq!(*TEST_CALL_COUNT.lock().unwrap(), 2);
+    assert_eq!(*TEST_LAST_CALL.lock().unwrap(), Some(false));
+
+    request_platform_pointer_capture(false);
+    assert_eq!(*TEST_CALL_COUNT.lock().unwrap(), 2);
+}
+
 /// An enable request Android never grants is retried after the player clicks, and after a failed
 /// driver call, but not on every frame.
 #[test]

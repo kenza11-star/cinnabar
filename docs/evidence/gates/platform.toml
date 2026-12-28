@@ -41,10 +41,10 @@ closes_when = "A session passes."
 
 [[gap]]
 id = "platform-android-input"
-kind = "defect"
-paths = ["crates/client-shell/src/mobile_input/android.rs", "app/src/platform_devices.rs"]
-summary = "Android requests pointer capture twice; Bluetooth and USB mice, keyboards and controllers, AXIS_RX/AXIS_RY sticks, touchpads, styluses, uncaptured menu mice and switching between touch and mouse on phones, tablets and ChromeOS are unaccepted."
-closes_when = "One owner captures and each device passes."
+kind = "unverified"
+paths = ["crates/client-shell/src/mobile_input/android.rs", "app/src/platform_devices.rs", "packaging/android/CinnabarActivity.java"]
+summary = "Bluetooth and USB mice, keyboards and controllers, AXIS_RX/AXIS_RY sticks, touchpads, styluses, uncaptured menu mice and switching between touch and mouse on phones, tablets and ChromeOS are unaccepted."
+closes_when = "Each device passes."
 
 [[gap]]
 id = "platform-android-gestures"
