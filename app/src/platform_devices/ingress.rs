@@ -172,12 +172,14 @@ pub fn reset_platform_pointer_capture_state() {
 /// Sets whether the OS pointer capture is currently active.
 ///
 /// When the platform reports capture revocation (transition from captured `true` to `false`),
-/// the tracked capture request is cleared so that a subsequent capture request can retry.
+/// a standing enable request is cleared so that a subsequent capture request can retry, and a
+/// subsequent release still reaches the driver.
 pub fn set_platform_pointer_captured(captured: bool) {
     let was_captured = PLATFORM_POINTER_CAPTURED.swap(captured, Ordering::AcqRel);
     if was_captured
         && !captured
         && let Ok(mut requested) = PLATFORM_POINTER_CAPTURE_REQUESTED.lock()
+        && *requested == Some(true)
     {
         *requested = None;
     }
@@ -217,12 +219,9 @@ pub fn request_platform_pointer_capture(enable: bool) {
                     true
                 }
             } else {
-                // Disabling capture:
+                // The platform keeps an enable request across focus loss, so a release must
+                // reach it even after it revoked capture.
                 if !is_captured && *requested == Some(false) {
-                    false
-                } else if !is_captured && requested.is_none() {
-                    // Already not captured and no pending request to enable capture: redundant release
-                    *requested = Some(false);
                     false
                 } else {
                     *requested = Some(false);

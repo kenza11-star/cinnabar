@@ -223,7 +223,7 @@ fn set_pointer_capture_enabled(enabled: bool) {
         let activity = unsafe { JObject::from_raw(app.activity_as_ptr().cast()) };
         env.call_method(
             &activity,
-            "setPointerCaptureEnabled",
+            "setPointerCaptureWanted",
             "(Z)V",
             &[jni::objects::JValue::Bool(u8::from(enabled))],
         )?;

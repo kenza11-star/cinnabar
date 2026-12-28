@@ -420,20 +420,6 @@ public final class CinnabarActivity extends NativeActivity {
         dispatchMouseButtonDiff(event.getButtonState(), event.getMetaState());
     }
 
-    public void setPointerCaptureEnabled(boolean enabled) {
-        runOnUiThread(() -> {
-            if (Build.VERSION.SDK_INT >= 26) {
-                View decor = getWindow().getDecorView();
-                if (decor == null) return;
-                if (enabled) {
-                    decor.requestPointerCapture();
-                } else {
-                    decor.releasePointerCapture();
-                }
-            }
-        });
-    }
-
     private void dispatchMouseButtonDiff(int currentButtonState, int metaState) {
         int changed = currentButtonState ^ mLastButtonState;
         if (changed == 0) return;
